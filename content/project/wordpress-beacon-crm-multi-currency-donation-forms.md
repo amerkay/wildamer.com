@@ -35,9 +35,9 @@ The plugin I created does exactly that. It's published on my GitHub @ [amerkay/w
 ## The £15,000 Question: Why Beacon Forms are great?
 
 In my article on [UK fundraising platforms fees](/article/uk-fundraising-platform-fees), the calculator shows the same pattern across Donorbox, Raisely, FundraiserUp, JustGiving and friends:
-- They look "free", but in reality, they **tax your success** via "optional donor covers donation tips" and per-donation fees.
-- Over time, that "tip-based" business model can cost a small charity **£10k to £20k+** in avoidable fees&hellip; **every year**!
-- They setup the donation subscriptions in their own system and Stripe accounts, which ends up costing you extra in custom integrations and locks you in so you can't really move the subscriptions away from their platforms.
+- They look "free", but in reality, they **tax your success** via donor tips or per-donation fees.
+- Over time, that can cost a small charity **£10k to £20k+** in avoidable fees&hellip; **every year**!
+- They run your monthly donations on their platform, so they stop or stay behind when you leave. That ends up costing you extra in custom integrations and **locks you in**.
 
 If your charity makes £10,000 per month in donations, you'd could be losing £1,000 to £2,000 a month of potential income if you use one of these platforms that keep the donor tip compared to setting up on your own "cover our fees" with Beacon CRM or GiveWP and using it as a way to increase donor value.
 

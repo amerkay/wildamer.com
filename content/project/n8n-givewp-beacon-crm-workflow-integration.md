@@ -31,7 +31,7 @@ The first problem: Beacon requires one currency per form, and does not pass UTM 
 
 This solution worked well, and they started raising funds while **retaining the "donor covers fees" upsell**, and **without any vendor lock-in**, as Beacon sets up the recurring payment subscriptions within the organisation's Stripe and PayPal account.
 
-Check out the [**calculator I created comparing the hidden-fees of fundraising platforms**](/article/uk-fundraising-platform-fees) and how these platforms take huge cuts from your donations while advertising that their services are "free". Not at all!
+Check out the [**calculator I created comparing the real cost of fundraising platforms**](/article/uk-fundraising-platform-fees) and how these platforms take huge cuts from your donations while charging your charity 0%. Free? Not at all!
 
 ### Problem 2: They needed a crowdfunding page, but Beacon does not offer that
 
@@ -41,7 +41,7 @@ A crowdfunding "progress bar" has been shown to have higher conversions and [**i
 
 ![GiveWP Donation Fundraising Page](/imgs/project-n8n-givewp-beacon-integration-workflow/givewp-donation-fundraising-page.png)
 
-They started by asking me to integrate JustGiving, but after some digging, I could not let them do that with good conscience. From my research, [JustGiving takes a **huge cut** from your donations by keeping about 20% collected under the pretense of "donor covers fees"](/article/uk-fundraising-platform-fees) and they **do not even cover your org's Stripe/PayPal transaction fees**. JustGiving also does not have embedded forms or campaigns, which means you need to **send your donors to their website** rather than keep them on your charity's website. They made [£59m of income off of charities](https://www.independent.co.uk/news/uk/home-news/justgiving-charity-fees-gofundme-charges-b2626683.html) in 2023!
+They started by asking me to integrate JustGiving, but after some digging, I could not let them do that with good conscience. From my research, [JustGiving takes a **huge cut** from your donations by keeping a default 19% tip](/article/uk-fundraising-platform-fees) that donors think covers fees, and they **do not even cover your org's Stripe/PayPal transaction fees** on fundraising pages. Those pages also **send your donors to their website** rather than keep them on your charity's website. They made [£59m of income](https://www.independent.co.uk/news/uk/home-news/justgiving-charity-fees-gofundme-charges-b2626683.html) in 2023!
 
 **The solution**: The best method that does not take percentage cuts I found is **GiveWP Donations WordPress plugin (paid, no percentage, cheap flat-rate)**, which solves all these issues for us. This way Pangea owns their forms and donation flows.
 
