@@ -22,7 +22,7 @@ export type ContentTocLink = TocLink & {
 export interface ContentTocProps<T extends ContentTocLink = ContentTocLink> {
   /**
    * The title of the table of contents.
-   * @defaultValue 'Table of Contents'
+   * @defaultValue 'Table of contents'
    */
   title?: string
   /**
@@ -55,7 +55,7 @@ export interface ContentTocSlots<T extends ContentTocLink = ContentTocLink> {
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<ContentTocProps<T>>(), {
-  title: 'Table of Contents',
+  title: 'Table of contents',
   highlight: false,
   defaultOpen: false,
   links: () => [],
@@ -174,7 +174,10 @@ watch(activeHeadings, (ids) => {
     </div>
 
     <AccordionItem v-if="links?.length" value="toc" class="border-0">
-      <AccordionTrigger class="px-4 py-3 lg:pointer-events-none lg:hover:no-underline">
+      <AccordionTrigger
+        header-as="div"
+        class="px-4 py-3 lg:pointer-events-none lg:hover:no-underline"
+      >
         <span class="text-sm font-semibold">{{ props.title }}</span>
       </AccordionTrigger>
 

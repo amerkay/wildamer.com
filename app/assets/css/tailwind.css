@@ -218,6 +218,15 @@
     @apply font-normal font-heading text-muted-foreground;
   }
 
+  /* No single word stranded on a paragraph's last line; headings break into even lines */
+  .prose p,
+  .prose li {
+    text-wrap: pretty;
+  }
+  .prose :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+
   .prose a[href]:not(.not-prose *) {
     @apply text-primary no-underline;
   }

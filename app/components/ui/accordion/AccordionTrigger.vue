@@ -10,13 +10,14 @@ import {
 } from "reka-ui"
 import { cn } from '~/lib/utils'
 
-const props = defineProps<AccordionTriggerProps & { class?: HTMLAttributes["class"] }>()
+// headerAs: use "div" when the trigger is not a real heading in the page outline
+const props = withDefaults(defineProps<AccordionTriggerProps & { class?: HTMLAttributes["class"], headerAs?: string }>(), { headerAs: "h3" })
 
-const delegatedProps = reactiveOmit(props, "class")
+const delegatedProps = reactiveOmit(props, "class", "headerAs")
 </script>
 
 <template>
-  <AccordionHeader class="flex">
+  <AccordionHeader :as="headerAs" class="flex">
     <AccordionTrigger
       data-slot="accordion-trigger"
       v-bind="delegatedProps"

@@ -1,7 +1,8 @@
 ---
-title: UK fundraising platforms with no fees don't exist, but this is how to make 15% more!
-description: I built a calculator to compare fees of the most popular UK fundraising platforms vs. owning your own form using GiveWP or BeaconCRM or similar, where you can keep the "fees covered" paid by donors and increase your charity's income.
+title: 'UK donation platform fees in 2026: what each one really costs your charity (calculator)'
+description: I re-checked the tips and fees of the popular UK donation platforms in December 2026 and built a calculator to compare what your charity really gets.
 publishedAt: 2025-11-27
+updatedAt: 2026-12-07
 navigation: false
 isFeatured: true
 featuredOrder: 1
@@ -15,17 +16,28 @@ tags: [Fundraising, Calculator]
 ::cost-of-donation-platforms-calculator
 ::
 
-**No web form should ever cost more than $35/month. After all, it's a form!** JustGiving, Donorbox, Raisely, FundraiserUp and a dozen other services exist. All of them take a cut from your donation income, recurring, forever!
+**Updated 7 December 2026, sources checked the same day.** I added Zeffy, PayPal Giving Fund, CAF Donate, JustGiving's Giving Checkout and Plentisome, and JustGiving is now [under investigation](#justgiving-under-investigation-for-its-tips). I'm not affiliated with any platform here except Plentisome, which I built.
 
-They all say their services are "free", but are they really? **NOT at all and it's infuriating!** Let's talk about that.
+**My view: donors happily cover fees, so that extra should pay your costs, not tip a platform.**
 
-In this article, I am going to focus on the UK, as that's where the 10 charities I worked with operate.
+Many UK donation platforms charge your charity little or nothing. Instead, they ask your donors for a "tip" on top of every gift, and the platform keeps it. Some also take a cut of your donations or your Gift Aid.
 
-_TL;DR: You need to own your donation form and have your own "cover our fees" upsell that your org keeps. The "donor covers fees" offered by platforms will cost you thousands!_
+I focus on the UK here, as that's where the 10 charities I worked with operate.
 
-## How does the calculator above parentElementwork?
+_TL;DR: Use a form where the donor's extra only covers your real costs. That's [Plentisome](https://plentisome.org/?utm_source=wildamer.com&utm_medium=referral) (which I built), a zero-fee platform like Zeffy, or your own GiveWP form._
 
-The calculator above shows you lost income vs. potential gain by simulating incoming donations based on real data obtained from the charities I work with. It will help you estimate how much you'd lose by using each of the donation platforms listed compared to hosting your own form with a plugin like GiveWP.
+## Tips at a glance
+
+This is how each platform asks for its tip. Tips marked \* come from my own test checkouts, which are next on my list to re-run.
+
+::donation-platform-table
+::
+
+## How does the calculator above work?
+
+It simulates donations based on real data from the charities I work with, then applies each platform's tip and fees. It assumes every donor accepts the suggested tip or fee cover, so it shows the most a platform can collect.
+
+Real donors are pickier. When the "cover the fees" box starts unticked, about half to two thirds of donors tick it ([Salvation Army](https://www.engagingnetworks.net/resources/salvation-army-transaction-fee-coverage/), [GiveCampus](https://support.givecampus.com/hc/en-us/articles/37844967602839-Donor-Covered-Payment-Processing-Fees)).
 
 ### Simulation based on 14,000 real donations data
 
@@ -43,190 +55,164 @@ To simulate lost income accurately, I obtained 14k donation records over 12 mont
 | £500-£999.99   | 3     | 0.02%      |
 | £1000+         | 3     | 0.02%      |
 
-## So how do you avoid this tax on your non-profit's fundraising success?
+## Zero-fee options
 
-Use a flat fee payment form. I compared multiple options and the best I found is GiveWP.
+- **Zeffy** launched in the UK in October 2025 and charges no platform or card fees ([Zeffy](https://www.zeffy.com/blog/zeffy-launches-in-the-uk-with-a-zero-fee-fundraising-platform)). The donor tip is "our only source of revenue", and Zeffy suggests "about 5% to 20% of the transaction amount". Charities can't remove the prompt or set it to 0%, but donors can pick $0 under "Other" ([Zeffy support](https://support.zeffy.com/zeffy-really-is-free-no-fees-no-catch-4zjir)). If you already use Stripe, "you cannot connect it directly to Zeffy" ([Zeffy support](https://support.zeffy.com/connecting-an-existing-stripe-account)).
+- **PayPal Giving Fund** charges charities and donors nothing and claims Gift Aid for you ([Generosity Works](https://www.generosityworks.co.uk/insights/paypal-giving-fund/)). Partner sites like GoFundMe may still add their own tip.
+- **Beacon CRM** has "0% platform fees on payments", with plans "Starting at £37/mo" ([Beacon pricing](https://www.beaconcrm.org/pricing)). **Donorfy** has "0% transaction fees", from £40/month + VAT ([Donorfy pricing](https://www.theaccessgroup.com/en-gb/crm/sectors/not-for-profit/donorfy-pricing/)). With both, you still pay your card processor.
+- **JustGiving Giving Checkout** embeds on your own site and costs your charity nothing. JustGiving says: "We'll cover processing fees from a donor's voluntary contribution, or we'll absorb the cost if they don't tip" ([JustGiving](https://justgiving-charitysupport.zendesk.com/hc/en-us/articles/14484027062289-Is-Giving-Checkout-free-for-every-donation)).
 
-You pay $350/year (~£22/month), and that's it.
+## How to keep the fee cover for your charity
 
-![GiveWP's Pricing](/imgs/article-uk-fundraising-platform-fees/givewp-pricing.png)
+When I first wrote this article, I only recommended GiveWP. A year of setting up donation forms for charities changed my mind.
 
-> I **do not** have any affiliation with GiveWP. I recommend GiveWP because they excel at what they do and their pricing model is an extremely reasonable flat rate of ~$350/year. Plus, most charities already use WordPress.
+### Option 1: Plentisome (disclosure: I built it)
+
+[Plentisome](https://plentisome.org/?utm_source=wildamer.com&utm_medium=referral) is donation software for UK charities, and it exists because of the GiveWP bugs below.
+
+- Donors can cover your card and platform fees. Nothing extra is pre-selected.
+- The fee is 3% at most, with no monthly bill. It falls as more charities join, and the formula is public.
+- Monthly donations run through your own Stripe account, so they stay yours if you leave.
+- Gift Aid applies to the whole gift.
+- Donor data is encrypted per charity, and again in the database and backups.
+- No website needed: share a link to your form, or paste one snippet into your site.
+
+It's in alpha right now with a small group of charities.
+
+### Option 2: Your own form with GiveWP (WordPress)
+
+GiveWP is now sold by Liquid Web in a bundle with three other plugins, from $350/year for one site to $999/year for 100 sites ([Liquid Web](https://www.liquidweb.com/software/give/)). The free version charges a "Gateway fee + 2% platform fee" on one-time Stripe donations, and the "Platform fee is removed with any paid license". It doesn't ask donors for tips either: "We won't ask them for tips to support our platform" ([Nexcess docs](https://docs.nexcess.com/software/give/understanding-donation-transaction-fees-in-givewp/)).
+
+But when I set it up for a charity I volunteer with in 2025, I hit bug after bug:
+
+- The currency switcher picked the wrong currency by location. A US visitor got GBP, France got USD.
+- Gift Aid forces GBP as the main currency, so you can't base a campaign in EUR.
+- Moving fields around in the form builder broke the form.
+- "In honour of" gifts needed a code fix from me to work.
+- I had to write [my own API plugin](/project/wordpress-givewp-api-enhanced) to get the data out for CRM sync.
+
+Security is the other worry. A WordPress site runs many plugins, and each one widens the attack surface. Your donor data usually sits in an unencrypted database.
+
+I have no affiliation with GiveWP. I do own Plentisome, so weigh my opinion accordingly.
 
 ### When does it make sense to use these platforms?
 
-It only really makes sense for a charity to use a %-cut fundraising platform if you don't have a website or your charity is tiny (makes less than £500 per month). Even then, choose one of the platforms that covers your transaction fees (Stripe/PayPal fees) like Donorbox or FundraiserUp.
+In my opinion, a tip-based platform only makes sense if your charity is tiny (makes less than £500 per month). Even then, pick one that covers your card fees and makes a £0 tip easy to find. No website? Plentisome gives you a form link you can share.
 
-## Other reasons to avoid donation platforms
+## What happens to your monthly donors if you leave
 
-As if the above numbers aren't enough, you also end up with a vendor lock-in.
+Where your monthly donations live decides whether they can come with you. I found three patterns.
 
-1. Your subscription and customer data are now held hostage by these platforms. Instead of the subscriptions and customer records living in your Stripe account, they now live in the platform's Stripe account so that they can **take their cut as an "application fee" from your donations** and lock your organisation in.
-   \
-   Check this out as an example (real-world screenshot):
-   ![Raisely Stripe Transaction](/imgs/article-uk-fundraising-platform-fees/raisely-stripe-transaction.png)
+**1. The platform holds them.**
 
-2. Also, now because your customer data lives on their platform, you need to **pay for custom integrations with your CRM**.
-   MoveData.io, as an example, charges $200 per month for a simple Raisely -> Salesforce integration. \
-   And don't even get me started on Zapier! For 500 donations per month × ~20 tasks per flow = 10,000 tasks per month, Zapier's Team plan costs £198.01/mo!
+- **JustGiving:** UK Direct Debits "will continue to be paid to your charity until the donor chooses to cancel them", but they stay on JustGiving ([JustGiving](https://justgiving-charitysupport.zendesk.com/hc/en-us/articles/14514121614865-How-do-I-cancel-my-membership)).
+- **Enthuse:** regular donation schedules "cannot be transferred to the Customer or its nominated payment processor". New customers can no longer connect their own Stripe, PayPal or GoCardless ([Enthuse terms](https://enthuse.com/customer-terms/)).
+- **CAF Donate:** when you leave, "the Customer shall be responsible for making alternative arrangements for the administration of donations" ([CAF terms, clause 18.2.5](https://www.cafonline.org/docs/default-source/supporting-documents/caf-donate/caf-charity-dashboard-terms-conditions_0824.pdf)).
+- **Localgiving:** its terms say the Foundation "may forward the funds to an alternative Charity or the Foundation may retain the funds" ([Localgiving terms](https://localgiving.org/legal/terms-of-service)).
+- **Zeffy:** you can't connect your existing Stripe account, so payments run through Zeffy's.
+
+**2. Your Stripe holds the cards, but the platform runs the schedule.** Leave, and the payments stop.
+
+- **Raisely:** its steps for closing an account include "Cancel these donations in the Raisely Supporter Management Tool" ([Raisely](https://support.raisely.com/hc/en-us/articles/44649179127693-Closing-an-Account)). It takes its fee from your Stripe account as an "application fee". Here's a real screenshot:
+  ![Raisely Stripe Transaction](/imgs/article-uk-fundraising-platform-fees/raisely-stripe-transaction.png)
+- **Donorbox:** close your account and "All active recurring donation plans will be immediately canceled" ([Donorbox](https://donorbox.zendesk.com/hc/en-us/articles/360020292452-How-do-I-close-my-account)). Disconnect Stripe and "all existing recurring donations will fail to process" ([Donorbox](https://donorbox.zendesk.com/hc/en-us/articles/43270648770324)).
+- **Donorfy:** disconnect Stripe and "Recurring payments that used Stripe, will no longer be collected" ([Donorfy](https://help-donorfy.theaccessgroup.com/en/articles/14528393-disconnect-from-stripe)).
+
+**3. They keep running in your own Stripe.**
+
+- **Beacon:** "They will continue to process normally even if you leave Beacon" ([Beacon](https://guide.beaconcrm.org/en/articles/5720216-how-to-delete-your-account)).
+- **Fundraise Up:** plans "continue to bill supporters through the same Stripe account that was initially connected, even if that Stripe account is later disconnected" ([Fundraise Up](https://fundraiseup.com/support/stripe-disconnect-behavior/)).
+- **GiveWP:** "Recurring subscriptions are managed at the payment gateway, not within WordPress" ([Nexcess docs](https://docs.nexcess.com/software/give/adding-existing-subscriptions-to-givewp/)).
+- **Plentisome:** monthly donations run through your own Stripe account.
+
+### Integrations cost extra
+
+When your donor data lives on a platform, syncing it to your CRM costs money. MoveData charges $209/month (or $179/month billed annually) for a single integration like Raisely to Salesforce ([MoveData pricing](https://www.movedata.io/pricing/)). Zapier bills per task: 10,000 tasks a month costs $129 to $193.50/month on its Professional plan ([Zapier pricing](https://zapier.com/pricing)).
 
 ---
 
-## The "donor covers fees" per platform & other fees
+## The tip each platform asks for, and other fees
 
-To compile the list below, I found live donation forms for each platform and checked the tips requested for £3, £5, £10, £20, £50, £100, £200, £500 and £1000.
+All figures below were checked on 7 December 2026, unless a section says otherwise.
 
-### Donorbox: Reasonable pricing, passes "donor covered" fees remainder, but integrations are paid
+### Donorbox: fee cover instead of a tip, integrations cost extra
 
-Asks donors to cover the following fees:
-
-- 11.3% for £3
-- 9.2% for £5
-- 6.8% for £10
-- 5.6% for £20
-- 4.9% for £50
-- 4.6% for £100
-- 4.5% for £200
-- 4.4% for £500
-- 4.4% for £1000
-
-If you use it for free, they charge you 2.95% per donation, but you don't get access to integrations unless you pay $150/month ($1800/year), which also lowers their rate to 1.75%.
+Donorbox says donors see "no tips, and no hidden fees" ([Donorbox](https://donorbox.org/compare/donorbox-vs-zeffy)). It asks donors to cover the fees instead. Its free Standard plan charges 2.95% per donation, or 3.95% for events, memberships and peer-to-peer. Pro costs $150/month and drops that to 1.75%. Prices are in US dollars, even on the UK page. Zapier and API access is a $17/month add-on, and premium integrations like Salesforce need the Premium plan ([Donorbox UK pricing](https://donorbox.org/uk-pricing)).
 
 ![Donorbox's Pricing](/imgs/article-uk-fundraising-platform-fees/donorbox-pricing.png)
 
-Here is a real payment example. Donorbox is one of the few fair platforms that only charges you their flat rate, and passes the rest of the "covered fees" to your charity.
+In my November 2025 test, Donorbox kept only its own rate and passed the rest of the donor's fee cover to the charity. Here's the real payment:
 
 ![Donorbox transaction example](/imgs/article-uk-fundraising-platform-fees/donorbox-example.png)
 
-### Givey.com: Reasonable pricing, covers Stripe fees, but no embedded forms
+### Givey: 5% on top, card fees included
 
-Flat rate 5% on all donations, which includes the Stripe transaction fees. That's a good deal and it's unique! But you cannot embed the forms, and must send the traffic to their website.
-
-See [Givey's charges and fees](https://support.givey.com/en/articles/764870-what-are-your-charges-or-fees) page.
+Givey says: "We charge 5% on top of the donation amount, e.g. a £10 donation would be £10.50", and that covers the Stripe fees ([Givey, December 2020](https://support.givey.com/en/articles/764870-what-are-your-charges-or-fees)). It offers a donate button, but I couldn't find a way to embed a full form on your own site.
 
 ![Givey's Pricing](/imgs/article-uk-fundraising-platform-fees/givey-fee-table.png)
 
-### FundraiserUp: Reasonable pricing, covers Stripe fees
+### Fundraise Up: pricing is now by demo only
 
-They ask donors for the following percentages on top of each donation amount:
+In November 2025, Fundraise Up asked donors to add 16.7% on £3, down to 7% on £1,000, and charged 4%. Its pricing page no longer lists 4%. It now shows a "~1% average effective Fundraise Up cost", which it says is "not a contracted or guaranteed rate" ([Fundraise Up pricing](https://fundraiseup.com/pricing/)). The calculator still uses the old 4%.
 
-- 16.7% for £3
-- 12% for £5
-- 10% for £10
-- 8.5% for £20
-- 7.5% for £30-£200
-- 7% for £1000
+New campaigns use "Adaptive" fee cover by default. Fundraise Up says its "AI learns which supporters are most likely to cover transaction costs and decides for each one whether to preselect the option" ([Fundraise Up docs](https://fundraiseup.com/docs/transaction-costs/)).
 
-Similar to Donorbox, when they ask the donor to cover the fees, they still only take the 4%, not the entire tip. This means the remaining "covered fee" by the donor is used to cover the Stripe transaction fees. Fair!
+### JustGiving: under investigation for its tips
 
-If the donor does not "cover the fee", they [charge your charity 4%](https://fundraiseup.com/support/tax-deductible-fees/) of the donation amount. Your charity still needs to pay the Stripe fees.
+Civil Society reported on 3 December 2026 that JustGiving "applies an automatic 19% fee (previously 17%) to all donations, which donors can reduce to 12.5% through a sliding scale, after card details have been entered". The same report says the Fundraising Regulator has confirmed a formal investigation into JustGiving's zero-tip options. There's no finding yet ([Civil Society](https://www.civilsociety.co.uk/news/fundraising-regulator-investigates-justgiving-over-zero-tip-options.html)).
 
-![FundraiserUp's Pricing](/imgs/article-uk-fundraising-platform-fees/fundraiserup-pricing.png)
+In January 2026, the regulator said: "We do not consider JustGiving's interface to be fully compliant with the Code of Fundraising Practice" ([Third Sector](https://www.thirdsector.co.uk/justgivings-website-not-fully-compliant-fundraising-code-regulator-warns/fundraising/article/1944880)). Since 1 November 2025, the Code says: "If the fee can be removed, you must offer a straightforward way for users to do this" ([Code 9.1.3](https://www.fundraisingregulator.org.uk/code/specific-fundraising-methods/online-fundraising-platforms)). The regulator's guidance also asks for a zero option with "equal prominence", and the updated Code makes following that guidance mandatory ([Civil Society](https://www.civilsociety.co.uk/news/regulator-in-contact-with-fundraising-platforms-over-zero-tip-rule-change.html)).
 
-### JustGiving: Worst deal, high donor tip, does not cover Stripe transaction fees, no embedded forms
+On fundraising pages, JustGiving says: "You just pay our standard 1.9% +30p payment processing fees and 5% on Gift Aid." Its Grow plan costs £15/month (+VAT), or £39/month (+VAT) if you raise more than £15,000 a year ([JustGiving pricing](https://www.justgiving.com/about/pricing)).
 
-JustGiving might be the worst of bunch reviewed here. They are expensive, do not cover transaction fees, and you must send your traffic to their website. They made [£59m of income off of charities](https://www.independent.co.uk/news/uk/home-news/justgiving-charity-fees-gofundme-charges-b2626683.html) in 2023!
+JustGiving made [£59m of income off of charities](https://www.independent.co.uk/news/uk/home-news/justgiving-charity-fees-gofundme-charges-b2626683.html) in 2023. Civil Society later reported a £25.8m dividend ([Civil Society](https://www.civilsociety.co.uk/news/regulator-to-tighten-fundraising-platforms-zero-tip-rules-from-next-month.html)).
 
-- 33.3% for £3
-- 20% for £5
-- 17% for £10+
+### GoFundMe: big tip, but donors can slide it to zero
 
-Plus 5% on Gift Aid income.
+Civil Society reported that GoFundMe UK "automatically adds a 17.5% tip to donations", "which can be reduced to nil through a sliding scale" ([Civil Society](https://www.civilsociety.co.uk/news/fundraising-regulator-investigates-justgiving-over-zero-tip-options.html)). GoFundMe's terms say "Donors may decline to tip GoFundMe by moving the tip slider to 0%" and "Tips go directly to GoFundMe" ([GoFundMe UK terms](https://www.gofundme.com/en-gb/c/terms)). Certified charity fundraisers pay a transaction fee of 1.9% + £0.20, VAT included ([GoFundMe UK pricing](https://www.gofundme.com/en-gb/c/pricing)).
 
-![JustGiving's Pricing](/imgs/article-uk-fundraising-platform-fees/justgiving-pricing.png)
+### Crowdfunder.co.uk: tip added by default, and you pay card fees plus VAT
 
-### GoFundMe: Expensive "tip", does not cover Stripe transaction fees
+Crowdfunder says: "Tipping is added by default when making a pledge, although users can customise or remove it". To give nothing, donors pick "Enter custom amount" and enter £0 ([Crowdfunder](https://help.crowdfunder.co.uk/en/articles/2702671-tipping-on-pledges-and-donations)). It doesn't publish the default; reviews say 20% ([GoodHub](https://www.goodhub.com/insights/best-charity-fundraising-platforms/)).
 
-They ask donors to add 16.5% to any amount. It can be turned off.
+Charities pay no platform fee, but pay "1.9% + 20p (per pledge)" on UK and EU cards, plus VAT ([Crowdfunder fees](https://www.crowdfunder.co.uk/fees)).
 
-On top of that, they charge the charity 2.9% + 25p per donation.
+### WhyDonate: free for one-off gifts, 3% on monthly ones
 
-![GoFundMe's Pricing](/imgs/article-uk-fundraising-platform-fees/gofundme-pricing.png)
+"WhyDonate charges no platform fee on one-time donations." From the second monthly payment, "no tip is collected, so a 3% platform commission applies to each subsequent payment". Your charity pays card fees of 1.9% + £0.25 on GBP donations. Donors can set the tip to zero, but "The tip option itself can no longer be removed from donation forms" ([WhyDonate fees](https://whydonate.com/fees)). In my November 2025 tests it asked for 14% on most amounts.
 
-### Crowdfunder.co.uk: Expensive "tip", does not cover Stripe transaction fees
+### Funraisin: tips up to £30, pricing not published
 
-They ask donors to add 20% to all amounts. It can be turned off.
+Funraisin doesn't publish its pricing. On a live Royal Marsden form, it asks donors for £0.95 to £30 in "transaction fees", including £1.33 on a £10 gift ([Royal Marsden](https://fundraise.royalmarsden.org/transaction-fees)). Under its "User Contribution" model, "Funraisin charges a small service fee to its customer equal to the amount the donor includes on top of their transaction", and "If the donor opts out, the fee is $0" ([Funraisin](https://support.funraisin.co/blog/rba-card-surcharge-changes-funraisin)).
 
-Plus 1.9% + 20p (per pledge) on UK/EU cards.
+For Gift Aid, you can claim from HMRC yourself, or use Swiftaid: "Funraisin charges a fee of 2.25% of the Gift Aid amount" ([Funraisin Gift Aid](https://support.funraisin.co/blog/gift-aid)).
 
-![Crowdfunder's Pricing](/imgs/article-uk-fundraising-platform-fees/crowdfunder-pricing.png)
+### Raisely: tips set by Raisely, and you can't discourage them
 
-### WhyDonate: Expensive "tip", does not cover Stripe transaction fees
+Raisely says: "By default, we ask your donors to add a small optional tip" ([Raisely pricing](https://www.raisely.com/pricing)), and "This tip goes to Raisely and covers Raisely's platform fee only" ([Raisely help centre](https://support.raisely.com/hc/en-us/articles/44649184230157-Pricing-and-Fees)). Its terms, effective 11 January 2026, say suggested tips "are determined by Raisely at its discretion", and that charities "must not do or say anything that may discourage a person from making a Donor Tip" ([Raisely terms](https://raisely.com/terms)).
 
-They ask donors for the following percentages on top of the donation amount:
+With tips off, "the flat fee is 4% (excluding applicable tax)". Pro costs "US$119/month or US$714/year" ([Raisely pricing](https://www.raisely.com/pricing)).
 
-- 14% for £5-£250
-- 11% for £250-£500
-- 9% for £500+
+### Enthuse: monthly fees, plus 5% of your Gift Aid
 
-They don't take fees from the charity. Your charity still needs to pay the Stripe fees.
+Enthuse's terms say the tip is paid "directly to Enthuse" and is "to be retained by Enthuse". Packages without a tip pay a "Platform Fee (5%)" and a "Payment Provider Fee (1.9% + 30p per transaction)" ([Enthuse terms](https://enthuse.com/customer-terms/)). Enthuse doesn't publish its tip. In my November 2025 tests it asked for 17% on £3, down to about 7% on large gifts.
 
-![whydonate's pricing](/imgs/article-uk-fundraising-platform-fees/whydonate-pricing.png)
-
-### Funraisin: Expensive "tip", does not cover Stripe transaction fees
-
-I went through some donation forms and tried the following donation amounts one by one. These are the "cover the fees" they ask the donor to add to the amount:
-
-- 34.3% for £3
-- 22.2% for £5
-- 13.3% for £10
-- 9.2% for £20
-- 6.6% for £50
-- 6% for £100
-- 6% for £200
-- 4% for £500
-- 2% for £1000
-
-Capped at £20.
-
-They do not publish their pricing, but from third-party sources, it seems that if the donor does not cover the fee, [they charge your charity 5%](https://www.zeffy.com/compare/zeffy-vs-funraisin).
-
-Plus, Funraisin charges a fee of [4.75% for each Gift Aid](https://support.funraisin.co/blog/gift-aid-claim) claim.
-
-### Raisely: High donor tip, does not cover Stripe transaction fees
-
-Based on tests I ran on real Raisely forms, this is how much they ask donors to add:
-
-- 34.7% for £3
-- 22.6% for £5
-- 13.5% for £10
-- 9% for £20
-- 6.3% for £50
-- 5% for £100
-- 4.75% for £200
-- 4.6% for £500
-- 4.55% for £1000
-
-If you have more than 2000 donations per year, or if you want access to their Pro features, you need to pay AUD$179/month + 10% GST or AUD $1074 + GST if you do it annually.
-
-![Raisely's Pricing](/imgs/article-uk-fundraising-platform-fees/raisely-pricing.png)
-
-### Enthuse: High donor tip, does not cover Stripe transaction fees
-
-They prompt donors for a tip of 17%, going down to 7% on larger amounts.
-
-- 17% for £3
-- 13% for £5
-- 9.9% for £10
-- 8.4% for £20
-- 7.5% for £50
-- 7.2% for £100
-- 7.05% for £200
-- 6.93% for £1000
-
-Monthly fees of £39.99/month for donations and £24.99/month for fundraising forms. They charge 5% if you disable the "cover fees". Not just that, they also take 5% from your Gift Aid claims!
+The Donations plan costs £39.99/month with "No platform fee and no payment provider fee", and Fundraising costs £24.99/month. "Prices are exclusive of VAT where applicable." Every plan takes 5% of your Gift Aid ([Enthuse pricing](https://enthuse.com/pricing/)).
 
 ![Enthuse Pricing](/imgs/article-uk-fundraising-platform-fees/enthuse-pricing.png)
+
+### CAF Donate: no tip, a fee on every gift instead
+
+CAF says: "We just charge a small fee per donation." One-off gifts cost "4% of the total donation (including Gift Aid)", or 3.5% with a CAF Cash Account. Monthly gifts cost "2% of the gross donation (minimum fee of 20p per donation)", plus a £1 Direct Debit set-up fee (£1.50 on paper) ([CAF](https://www.cafonline.org/services-for-charities/funding-for-charities/fundraise-online)).
 
 ---
 
 ## Wrapping up
 
-As you can see, almost all these platforms are masters of deception where they say it's "free to use", but in reality, they are costing your charity anywhere from 5% (reasonable) to 20% (predatory) of your donation income for simply providing you with a form while vendor-locking your org.
+Most platforms here ask donors for a tip of 5% to 20% on top of every gift, and some also take a cut of your donations or your Gift Aid.
 
-All of these platforms run this way. It's called the "tip-based business model" and you want to **avoid it as much as possible**.
+My bottom line:
 
-Bottom line:
-
-- **Own your donation forms** by paying for the software and not per donation.
-- Don't fall for the hidden **lock-in mechanism** where your charity's recurring subscriptions are owned by one of these platforms.
+- **Let donors cover your real fees**, not tip a platform.
+- **Keep monthly donations in your own Stripe account**, so they keep running if you leave.
+- **Check the tip before you sign up:** is it pre-selected, and how easy is £0 to find?
