@@ -144,7 +144,7 @@ Here is an [example Upwork search link for "n8n Stripe" experts](https://www.Upw
 ## How to shortlist candidates
 
 I would focus on the "Completed Jobs" of the candidate, especially ones that match your requirements. Here is an example of a freelancer with Stripe + n8n past jobs:
-![n8n expert matching previous projects](imgs/article-hire-n8n-automation-expert-crm/n8n-expert-matching-previous-projects.png)
+![n8n expert matching previous projects](/imgs/article-hire-n8n-automation-expert-crm/n8n-expert-matching-previous-projects.png)
 
 Then talk to them and make sure they understand the task and are confident they can deliver within the expected time frame.
 
@@ -161,7 +161,7 @@ For each service, you need to provide the consultant with safe access. I'll cove
 ### n8n Access - Member level access & sharing existing flows:
 
 Member level access is sufficient. You can do that by navigating to your n8n settings as an admin user and inviting the consultant:
-![n8n invite user as member](imgs/article-hire-n8n-automation-expert-crm/n8n-invite-user-as-member.png)
+![n8n invite user as member](/imgs/article-hire-n8n-automation-expert-crm/n8n-invite-user-as-member.png)
 
 #### New workflow
 
@@ -170,7 +170,7 @@ If they are **starting from scratch**, they would not need access to existing wo
 #### Existing workflow
 
 If you are asking for help with an **existing workflow**, you need to share a copy of that workflow with them. You can do that by "**Duplicating**" the workflow and "**Sharing**" it with them. They will need to create new Credentials with the Sandbox accounts you share with them from Stripe, Salesforce, etc.
-![n8n duplicate existing workflow](imgs/article-hire-n8n-automation-expert-crm/n8n-duplicate-existing-workflow.png)
+![n8n duplicate existing workflow](/imgs/article-hire-n8n-automation-expert-crm/n8n-duplicate-existing-workflow.png)
 
 ### Salesforce Sandbox account
 
@@ -186,7 +186,7 @@ First, you need to create a **Stripe Sandbox and invite the consultant** to it: 
 
 Second, they cannot work blindfolded, so you also need to provide them with **sample event data from your live production Stripe account**, without giving them developer or admin access to your live account. You can do so by logging into your org's Stripe account as an admin, and running `stripe events` commands one-by-one and pasting the content into a new .json or .docx file on your machine and sending it to them over email or better even over Upwork chat (more secure than email).
 
-![Stripe Shell get sample events](imgs/article-hire-n8n-automation-expert-crm/stripe-get-sample-events.png)
+![Stripe Shell get sample events](/imgs/article-hire-n8n-automation-expert-crm/stripe-get-sample-events.png)
 
 > Example command for successful payments:
 > `stripe events list --limit 100 -d "types[]=invoice.payment_succeeded"`
@@ -201,7 +201,7 @@ The second option makes the consultant's life easier; you can create a **copy of
 ### GiveWP "Manager" account
 
 For GiveWP you can invite them to your WordPress instance as a "GiveWP Manager" user:
-![Create Wordpress GiveWP Manager user](imgs/article-hire-n8n-automation-expert-crm/givewp-create-manager-wp-user.png)
+![Create Wordpress GiveWP Manager user](/imgs/article-hire-n8n-automation-expert-crm/givewp-create-manager-wp-user.png)
 
 ## Wrapping up
 
