@@ -76,6 +76,7 @@ import { toText } from 'very-small-parser/lib/html/toText'
 import { toHast } from 'very-small-parser/lib/markdown/block/toHast'
 import { computed, ref, watch } from 'vue'
 import Timeline from '~/components/base/Timeline.vue'
+import { plentisomeUrl } from '~/lib/utils'
 
 const defaultValue = 'item-0'
 const activeItem = ref(defaultValue)
@@ -181,7 +182,7 @@ const parsedFaqs = computed(() => {
 
 const faqs = [
   {
-    question: "Why offer volunteer work for free? What's my ultimate goal?",
+    question: 'Why I volunteered, and what came of it',
     type: 'timeline',
     paragraphsBefore: [
       'My ultimate goal is to build software that helps wildlife conservation organizations operate more efficiently and effectively, at scale.'
@@ -191,30 +192,31 @@ const faqs = [
         title: 'Phase 1: Volunteering, Research & Discovery',
         date: 'July 2025 - June 2026',
         description:
-          "The most common mistake entrepreneurs make is not understanding the needs of their users. This is why I'm dedicating an entire year to reaching out to wildlife conservation organizations to volunteer as their tech consultant. Helping them with their technology needs until I identify a common problem that needs a solution.",
+          'The most common mistake founders make is not understanding their users. So I spent a year volunteering as a tech consultant for wildlife charities. The problem I kept hitting: donation platforms take a big cut, and the cheaper alternatives are buggy.',
         icon: 'lucide:search',
-        badge: 'Current',
-        badgeVariant: 'secondary'
+        badge: 'Done',
+        badgeVariant: 'outline'
       },
       {
-        title: 'Phase 2: Build a minimum viable product that scales',
-        date: 'Start: July 2026',
+        title: 'Phase 2: Build Plentisome',
+        date: 'Now: alpha',
         description:
-          'Build a minimum viable software to solve that problem. Build it in-public with regular progress updates posted online to reach more conservationists.',
-        icon: 'lucide:wrench'
-        // action: {
-        //   text: "Follow Progress",
-        //   href: "#",
-        //   icon: "heroicons:arrow-top-right-on-square",
-        // },
+          'Donation software for UK charities. Donors can cover your fees instead of tipping a platform, and monthly donations stay in your own Stripe account. A small group of charities is testing it now.',
+        icon: 'lucide:wrench',
+        badge: 'Current',
+        badgeVariant: 'secondary',
+        action: {
+          text: 'Visit Plentisome',
+          href: plentisomeUrl(),
+          icon: 'lucide:arrow-up-right'
+        }
       },
       {
         title: 'Phase 3: Scale & Grow',
-        date: 'Future Phase',
-        description: 'Growing it. Offering it to hundreds or thousands of conservation efforts.',
+        date: 'Next',
+        description:
+          'Open Plentisome to hundreds of charities. The more charities join, the lower the fee for all of them.',
         icon: 'lucide:bar-chart'
-        // badge: "Future",
-        // badgeVariant: "outline",
       }
     ]
   },

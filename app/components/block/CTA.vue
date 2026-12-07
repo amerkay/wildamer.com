@@ -3,7 +3,7 @@
     <Container class="py flex flex-col items-center py-16 text-center lg:py-24">
       <h3 class="mb-4 text-3xl md:mb-5 md:text-4xl font-heading">I'd love to hear from you!</h3>
       <p class="text-lg text-muted-foreground md:text-xl">
-        If you like my conservation mission, contact me, I can be your tech consultant volunteer
+        Running a UK charity? Try Plentisome and tell me what you think.
       </p>
       <div class="mt-8 flex w-full flex-col-reverse justify-center gap-3 md:w-auto md:flex-row">
         <!-- <Button size="lg" class="w-full lg:w-auto" variant="outline"

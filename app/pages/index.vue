@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 defineOgImageComponent('OGWildAmer', {
-  title: "I'm on a mission to build tech for wildlife conservation!",
-  cta: 'I can be your tech consultant volunteer'
+  title: 'I built Plentisome: donors pay your fees, not tip a platform',
+  cta: 'Donation software for UK charities'
 })
 </script>

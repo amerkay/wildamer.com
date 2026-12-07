@@ -51,35 +51,35 @@ const participants = [
 const chatScript = [
   {
     from: 'owl',
-    text: 'Hey Amer, hoot hoot! Loved those map visualizations. Could you build a sightings app?',
+    text: 'Hoot! A platform asked my donor for a £2 tip on an £8 gift. Is that normal?',
     typingMs: 1700,
     afterDelay: 450,
     showName: true
   },
   {
     from: 'orangutan',
-    text: 'Is there a way to automate Salesforce and Stripe integration without me juggling bananas?',
+    text: 'If we leave our platform, do our monthly adopters leave with it? That would drive me bananas.',
     typingMs: 800,
     afterDelay: 300,
     showName: true
   },
   {
     from: 'flying-fox',
-    text: 'I hang upside down all night thinking: better email automation, better volunteer forms.',
+    text: 'I hang upside down all night thinking: why does Gift Aid cost us 5% too?',
     typingMs: 1000,
     afterDelay: 300,
     showName: true
   },
   {
     from: 'elephant',
-    text: 'Half my herd of donors abandon the form mid-way. I heard you build awesome, high-converting donation forms, yeah?',
+    text: 'Elephants never forget a buggy donation form. Can we get one that just works?',
     typingMs: 800,
     afterDelay: 300,
     showName: true
   },
   {
     from: 'amer',
-    text: "I'm all over it. Let's get you sorted!",
+    text: "That's why I built Plentisome. Donors cover your fees, and monthly gifts stay in your own Stripe.",
     typingMs: 500,
     afterDelay: 0,
     showName: true
