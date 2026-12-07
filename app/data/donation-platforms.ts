@@ -33,6 +33,10 @@ export interface DonationPlatform {
 const STRIPE_UK: CardFee = { percent: 0.015, fixed: 0.2 }
 const TESTED_NOV_2025: Source = { label: 'My test checkouts', date: 'Nov 2025' }
 
+// Sources without a link are my own test checkouts
+export const testedDate = (platform: DonationPlatform) =>
+  platform.sources.find((source) => !source.url)?.date
+
 // Extra that exactly covers the platform's share plus the card fee, so the charity gets the full gift
 const exactCover = (platformShare: number, card: CardFee) => (amount: number) =>
   (amount + card.fixed) / (1 - platformShare - card.percent) / amount - 1
@@ -44,7 +48,7 @@ const tiers = (pairs: [number, number][], above: number) => (amount: number) =>
 export const DONATION_PLATFORMS: DonationPlatform[] = [
   {
     name: 'Your own form',
-    summary: 'Donors cover the card fee only',
+    summary: 'Donors: card fee only',
     extraRate: exactCover(0, STRIPE_UK),
     platformCut: 0,
     cardFee: STRIPE_UK,
@@ -58,7 +62,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'Plentisome.org (I built it)',
-    summary: 'Donors cover 3% + card fee',
+    summary: 'Donors: 3% + card fee',
     extraRate: exactCover(0.03, STRIPE_UK),
     platformCut: 0.03,
     cardFee: STRIPE_UK,
@@ -69,7 +73,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'Zeffy',
-    summary: '0% fees, tip 5% to 20% (5% assumed)',
+    summary: 'Donors: tip 5% to 20% (5% assumed) · Charity: 0%',
     extraRate: () => 0.05,
     platformCut: 'tip',
     cardFee: null,
@@ -86,7 +90,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'PayPal Giving Fund',
-    summary: 'No fees, no tip',
+    summary: 'Donors: nothing · Charity: 0%',
     extraRate: () => 0,
     platformCut: 'tip',
     cardFee: null,
@@ -95,15 +99,15 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
     zeroOption: 'n/a',
     sources: [
       {
-        label: 'Generosity Works',
-        url: 'https://www.generosityworks.co.uk/insights/paypal-giving-fund/',
-        date: 'Oct 2026'
+        label: 'PayPal Giving Fund',
+        url: 'https://www.paypal.com/uk/paypal-giving-fund/paypal-partner',
+        date: 'Dec 2026'
       }
     ]
   },
   {
     name: 'JustGiving Giving Checkout',
-    summary: '0% to charity, tip assumed 19%',
+    summary: 'Donors: tip (19% assumed) · Charity: 0%',
     extraRate: () => 0.19,
     platformCut: 'tip',
     cardFee: null,
@@ -120,7 +124,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'CAF Donate',
-    summary: 'No tip, charity pays 4%',
+    summary: 'Donors: nothing · Charity: 4%',
     extraRate: () => 0,
     platformCut: 0.04,
     cardFee: null,
@@ -137,7 +141,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'givey.com',
-    summary: '5%, includes card fees',
+    summary: 'Donors: 5%, card fees included',
     extraRate: () => 0.05,
     platformCut: 'tip',
     cardFee: null,
@@ -154,7 +158,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'Donorbox',
-    summary: '11.3% to 4.4% (you pay 2.95%)',
+    summary: 'Donors: fee cover 11.3% to 4.4% · Charity: 2.95%',
     extraRate: tiers(
       [
         [3, 0.113],
@@ -184,7 +188,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'Fundraise Up',
-    summary: '16.7% to 7% (you paid 4%)',
+    summary: 'Donors: fee cover 16.7% to 7% · Charity: 4%',
     extraRate: tiers(
       [
         [3, 0.167],
@@ -212,7 +216,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'Enthuse',
-    summary: '17% to 6.9% + £40/mo',
+    summary: 'Donors: tip 17% to 6.9% · Charity: £40/month',
     extraRate: tiers(
       [
         [3, 0.17],
@@ -237,7 +241,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'WhyDonate',
-    summary: '14% to 9%, you pay 1.9% + 25p',
+    summary: 'Donors: tip 14% to 9% · Charity: 1.9% + 25p',
     extraRate: tiers(
       [
         [250, 0.14],
@@ -257,7 +261,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'GoFundMe',
-    summary: '17.5% tip, you pay 1.9% + 20p',
+    summary: 'Donors: tip 17.5% · Charity: 1.9% + 20p',
     extraRate: () => 0.175,
     platformCut: 'tip',
     cardFee: { percent: 0.019, fixed: 0.2 },
@@ -284,11 +288,11 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'Crowdfunder',
-    summary: 'Tip 20% assumed, you pay 1.9% + 20p + VAT',
+    summary: 'Donors: tip (20% assumed) · Charity: 1.9% + 20p + VAT',
     extraRate: () => 0.2,
     platformCut: 'tip',
     cardFee: { percent: 0.0228, fixed: 0.24 },
-    asksDonors: 'Tip, % not published (reviews: 20%)',
+    asksDonors: 'Tip, % not published',
     preselected: 'Yes',
     zeroOption: 'Yes, via "Enter custom amount"',
     sources: [
@@ -297,17 +301,12 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
         url: 'https://help.crowdfunder.co.uk/en/articles/2702671-tipping-on-pledges-and-donations',
         date: 'Apr 2026'
       },
-      { label: 'Crowdfunder fees', url: 'https://www.crowdfunder.co.uk/fees', date: 'Dec 2026' },
-      {
-        label: 'GoodHub',
-        url: 'https://www.goodhub.com/insights/best-charity-fundraising-platforms/',
-        date: '2026'
-      }
+      { label: 'Crowdfunder fees', url: 'https://www.crowdfunder.co.uk/fees', date: 'Dec 2026' }
     ]
   },
   {
     name: 'Funraisin',
-    summary: '34% to 2% (£30 cap)',
+    summary: 'Donors: tip 34% to 2%, max £30',
     extraRate: tiers(
       [
         [3, 0.343],
@@ -337,7 +336,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'Raisely',
-    summary: '34.7% to 4.5%',
+    summary: 'Donors: tip 34.7% to 4.5%',
     extraRate: tiers(
       [
         [3, 0.347],
@@ -368,7 +367,7 @@ export const DONATION_PLATFORMS: DonationPlatform[] = [
   },
   {
     name: 'JustGiving',
-    summary: '19% tip, you pay 1.9% + 30p',
+    summary: 'Donors: tip 19% · Charity: 1.9% + 30p',
     extraRate: () => 0.19,
     platformCut: 'tip',
     cardFee: { percent: 0.019, fixed: 0.3 },

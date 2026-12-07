@@ -16,7 +16,7 @@ tags: [Fundraising, Calculator]
 ::cost-of-donation-platforms-calculator
 ::
 
-**Updated 7 December 2026, sources checked the same day.** I added Zeffy, PayPal Giving Fund, CAF Donate, JustGiving's Giving Checkout and Plentisome, and JustGiving is now [under investigation](#justgiving-under-investigation-for-its-tips). I'm not affiliated with any platform here except Plentisome, which I built.
+**Updated 7 December 2026, sources checked the same day.** I added Zeffy, PayPal Giving Fund, CAF Donate, Localgiving, Chuffed, JustGiving's Giving Checkout and Plentisome, and JustGiving is now [under investigation](#justgiving-under-investigation-for-its-tips). I'm not affiliated with any platform here except Plentisome, which I built.
 
 **My view: donors happily cover fees, so that extra should pay your costs, not tip a platform.**
 
@@ -58,7 +58,7 @@ To simulate lost income accurately, I obtained 14k donation records over 12 mont
 ## Zero-fee options
 
 - **Zeffy** launched in the UK in October 2025 and charges no platform or card fees ([Zeffy](https://www.zeffy.com/blog/zeffy-launches-in-the-uk-with-a-zero-fee-fundraising-platform)). The donor tip is "our only source of revenue", and Zeffy suggests "about 5% to 20% of the transaction amount". Charities can't remove the prompt or set it to 0%, but donors can pick $0 under "Other" ([Zeffy support](https://support.zeffy.com/zeffy-really-is-free-no-fees-no-catch-4zjir)). If you already use Stripe, "you cannot connect it directly to Zeffy" ([Zeffy support](https://support.zeffy.com/connecting-an-existing-stripe-account)).
-- **PayPal Giving Fund** charges charities and donors nothing and claims Gift Aid for you ([Generosity Works](https://www.generosityworks.co.uk/insights/paypal-giving-fund/)). Partner sites like GoFundMe may still add their own tip.
+- **PayPal Giving Fund** is a registered charity that passes PayPal donations on as grants. It says: "There are no fees when supporters donate in the PayPal app and on PayPal.com" ([PayPal Giving Fund](https://www.paypal.com/uk/paypal-giving-fund/paypal-partner)). Partner sites like GoFundMe may still add their own tip.
 - **Beacon CRM** has "0% platform fees on payments", with plans "Starting at £37/mo" ([Beacon pricing](https://www.beaconcrm.org/pricing)). **Donorfy** has "0% transaction fees", from £40/month + VAT ([Donorfy pricing](https://www.theaccessgroup.com/en-gb/crm/sectors/not-for-profit/donorfy-pricing/)). With both, you still pay your card processor.
 - **JustGiving Giving Checkout** embeds on your own site and costs your charity nothing. JustGiving says: "We'll cover processing fees from a donor's voluntary contribution, or we'll absorb the cost if they don't tip" ([JustGiving](https://justgiving-charitysupport.zendesk.com/hc/en-us/articles/14484027062289-Is-Giving-Checkout-free-for-every-donation)).
 
@@ -91,7 +91,7 @@ But when I set it up for a charity I volunteer with in 2025, I hit bug after bug
 - "In honour of" gifts needed a code fix from me to work.
 - I had to write [my own API plugin](/project/wordpress-givewp-api-enhanced) to get the data out for CRM sync.
 
-Security is the other worry. A WordPress site runs many plugins, and each one widens the attack surface. Your donor data usually sits in an unencrypted database.
+Security is the other worry. A WordPress site runs many plugins, and each one widens the attack surface. On the WordPress sites I set up, donor data sat unencrypted in the database.
 
 I have no affiliation with GiveWP. I do own Plentisome, so weigh my opinion accordingly.
 
@@ -103,25 +103,27 @@ In my opinion, a tip-based platform only makes sense if your charity is tiny (ma
 
 Where your monthly donations live decides whether they can come with you. I found three patterns.
 
-**1. The platform holds them.**
+**1. You can't take them with you.**
 
 - **JustGiving:** UK Direct Debits "will continue to be paid to your charity until the donor chooses to cancel them", but they stay on JustGiving ([JustGiving](https://justgiving-charitysupport.zendesk.com/hc/en-us/articles/14514121614865-How-do-I-cancel-my-membership)).
 - **Enthuse:** regular donation schedules "cannot be transferred to the Customer or its nominated payment processor". New customers can no longer connect their own Stripe, PayPal or GoCardless ([Enthuse terms](https://enthuse.com/customer-terms/)).
+- **Fundraise Up:** it "does not create automatic subscriptions in Stripe for recurring donations", so it starts each payment itself ([Fundraise Up](https://fundraiseup.com/support/stripe-recurring-donations/)). Its advice when switching is "keeping plans active until they are successfully moved to your new platform" ([Fundraise Up](https://fundraiseup.com/support/uninstall/)).
 - **CAF Donate:** when you leave, "the Customer shall be responsible for making alternative arrangements for the administration of donations" ([CAF terms, clause 18.2.5](https://www.cafonline.org/docs/default-source/supporting-documents/caf-donate/caf-charity-dashboard-terms-conditions_0824.pdf)).
+- **Chuffed:** "you aren't able to cancel a donor's regular giving subscription, donors can manage this from their Chuffed account" ([Chuffed](https://docs.chuffed.org/en/articles/12571009)).
 - **Localgiving:** its terms say the Foundation "may forward the funds to an alternative Charity or the Foundation may retain the funds" ([Localgiving terms](https://localgiving.org/legal/terms-of-service)).
-- **Zeffy:** you can't connect your existing Stripe account, so payments run through Zeffy's.
+- **Zeffy:** you can't connect your existing Stripe account, so payments run through Zeffy's ([Zeffy support](https://support.zeffy.com/connecting-an-existing-stripe-account)).
 
-**2. Your Stripe holds the cards, but the platform runs the schedule.** Leave, and the payments stop.
+**2. They stop when you leave.**
 
-- **Raisely:** its steps for closing an account include "Cancel these donations in the Raisely Supporter Management Tool" ([Raisely](https://support.raisely.com/hc/en-us/articles/44649179127693-Closing-an-Account)). It takes its fee from your Stripe account as an "application fee". Here's a real screenshot:
-  ![Raisely Stripe Transaction](/imgs/article-uk-fundraising-platform-fees/raisely-stripe-transaction.png)
+- **Raisely:** its steps for closing an account include "Cancel these donations in the Raisely Supporter Management Tool" ([Raisely](https://support.raisely.com/hc/en-us/articles/44649179127693-Closing-an-Account)). It takes its fee from your Stripe account as an "application fee". Here's a real payment:
+  ![Stripe payment breakdown showing a Raisely application fee](/imgs/article-uk-fundraising-platform-fees/raisely-stripe-transaction.png)
 - **Donorbox:** close your account and "All active recurring donation plans will be immediately canceled" ([Donorbox](https://donorbox.zendesk.com/hc/en-us/articles/360020292452-How-do-I-close-my-account)). Disconnect Stripe and "all existing recurring donations will fail to process" ([Donorbox](https://donorbox.zendesk.com/hc/en-us/articles/43270648770324)).
 - **Donorfy:** disconnect Stripe and "Recurring payments that used Stripe, will no longer be collected" ([Donorfy](https://help-donorfy.theaccessgroup.com/en/articles/14528393-disconnect-from-stripe)).
+- **Crowdfunder:** regular donations run "until you cancel the regular donation or the Project closes, whichever comes first" ([Crowdfunder terms](https://www.crowdfunder.co.uk/terms-conditions)).
 
-**3. They keep running in your own Stripe.**
+**3. They stay yours, in your own Stripe.**
 
 - **Beacon:** "They will continue to process normally even if you leave Beacon" ([Beacon](https://guide.beaconcrm.org/en/articles/5720216-how-to-delete-your-account)).
-- **Fundraise Up:** plans "continue to bill supporters through the same Stripe account that was initially connected, even if that Stripe account is later disconnected" ([Fundraise Up](https://fundraiseup.com/support/stripe-disconnect-behavior/)).
 - **GiveWP:** "Recurring subscriptions are managed at the payment gateway, not within WordPress" ([Nexcess docs](https://docs.nexcess.com/software/give/adding-existing-subscriptions-to-givewp/)).
 - **Plentisome:** monthly donations run through your own Stripe account.
 
@@ -139,8 +141,6 @@ All figures below were checked on 7 December 2026, unless a section says otherwi
 
 Donorbox says donors see "no tips, and no hidden fees" ([Donorbox](https://donorbox.org/compare/donorbox-vs-zeffy)). It asks donors to cover the fees instead. Its free Standard plan charges 2.95% per donation, or 3.95% for events, memberships and peer-to-peer. Pro costs $150/month and drops that to 1.75%. Prices are in US dollars, even on the UK page. Zapier and API access is a $17/month add-on, and premium integrations like Salesforce need the Premium plan ([Donorbox UK pricing](https://donorbox.org/uk-pricing)).
 
-![Donorbox's Pricing](/imgs/article-uk-fundraising-platform-fees/donorbox-pricing.png)
-
 In my November 2025 test, Donorbox kept only its own rate and passed the rest of the donor's fee cover to the charity. Here's the real payment:
 
 ![Donorbox transaction example](/imgs/article-uk-fundraising-platform-fees/donorbox-example.png)
@@ -148,8 +148,6 @@ In my November 2025 test, Donorbox kept only its own rate and passed the rest of
 ### Givey: 5% on top, card fees included
 
 Givey says: "We charge 5% on top of the donation amount, e.g. a £10 donation would be £10.50", and that covers the Stripe fees ([Givey, December 2020](https://support.givey.com/en/articles/764870-what-are-your-charges-or-fees)). It offers a donate button, but I couldn't find a way to embed a full form on your own site.
-
-![Givey's Pricing](/imgs/article-uk-fundraising-platform-fees/givey-fee-table.png)
 
 ### Fundraise Up: pricing is now by demo only
 
@@ -163,9 +161,9 @@ Civil Society reported on 3 December 2026 that JustGiving "applies an automatic 
 
 In January 2026, the regulator said: "We do not consider JustGiving's interface to be fully compliant with the Code of Fundraising Practice" ([Third Sector](https://www.thirdsector.co.uk/justgivings-website-not-fully-compliant-fundraising-code-regulator-warns/fundraising/article/1944880)). Since 1 November 2025, the Code says: "If the fee can be removed, you must offer a straightforward way for users to do this" ([Code 9.1.3](https://www.fundraisingregulator.org.uk/code/specific-fundraising-methods/online-fundraising-platforms)). The regulator's guidance also asks for a zero option with "equal prominence", and the updated Code makes following that guidance mandatory ([Civil Society](https://www.civilsociety.co.uk/news/regulator-in-contact-with-fundraising-platforms-over-zero-tip-rule-change.html)).
 
-On fundraising pages, JustGiving says: "You just pay our standard 1.9% +30p payment processing fees and 5% on Gift Aid." Its Grow plan costs £15/month (+VAT), or £39/month (+VAT) if you raise more than £15,000 a year ([JustGiving pricing](https://www.justgiving.com/about/pricing)).
+JustGiving's charity terms say a donor's voluntary contribution "will be retained by JustGiving" ([JustGiving terms, 6.4](https://www.justgiving.com/about/info/charities-terms-and-conditions)). On fundraising pages, JustGiving says: "You just pay our standard 1.9% +30p payment processing fees and 5% on Gift Aid." Its Grow plan costs £15/month (+VAT), or £39/month (+VAT) if you raise more than £15,000 a year ([JustGiving pricing](https://www.justgiving.com/about/pricing)).
 
-JustGiving made [£59m of income off of charities](https://www.independent.co.uk/news/uk/home-news/justgiving-charity-fees-gofundme-charges-b2626683.html) in 2023. Civil Society later reported a £25.8m dividend ([Civil Society](https://www.civilsociety.co.uk/news/regulator-to-tighten-fundraising-platforms-zero-tip-rules-from-next-month.html)).
+JustGiving made [£59m of income](https://www.independent.co.uk/news/uk/home-news/justgiving-charity-fees-gofundme-charges-b2626683.html) in 2023. Civil Society later reported a £25.8m dividend ([Civil Society](https://www.civilsociety.co.uk/news/regulator-to-tighten-fundraising-platforms-zero-tip-rules-from-next-month.html)).
 
 ### GoFundMe: big tip, but donors can slide it to zero
 
@@ -173,7 +171,7 @@ Civil Society reported that GoFundMe UK "automatically adds a 17.5% tip to donat
 
 ### Crowdfunder.co.uk: tip added by default, and you pay card fees plus VAT
 
-Crowdfunder says: "Tipping is added by default when making a pledge, although users can customise or remove it". To give nothing, donors pick "Enter custom amount" and enter £0 ([Crowdfunder](https://help.crowdfunder.co.uk/en/articles/2702671-tipping-on-pledges-and-donations)). It doesn't publish the default; reviews say 20% ([GoodHub](https://www.goodhub.com/insights/best-charity-fundraising-platforms/)).
+Crowdfunder says: "Tipping is added by default when making a pledge, although users can customise or remove it". To give nothing, donors pick "Enter custom amount" and enter £0 ([Crowdfunder](https://help.crowdfunder.co.uk/en/articles/2702671-tipping-on-pledges-and-donations)). It doesn't publish the default, so the calculator assumes 20%.
 
 Charities pay no platform fee, but pay "1.9% + 20p (per pledge)" on UK and EU cards, plus VAT ([Crowdfunder fees](https://www.crowdfunder.co.uk/fees)).
 
@@ -199,7 +197,13 @@ Enthuse's terms say the tip is paid "directly to Enthuse" and is "to be retained
 
 The Donations plan costs £39.99/month with "No platform fee and no payment provider fee", and Fundraising costs £24.99/month. "Prices are exclusive of VAT where applicable." Every plan takes 5% of your Gift Aid ([Enthuse pricing](https://enthuse.com/pricing/)).
 
-![Enthuse Pricing](/imgs/article-uk-fundraising-platform-fees/enthuse-pricing.png)
+### Localgiving: a tip on smaller gifts, 5% on larger ones
+
+Donors can add "An optional tip for Localgiving on gifts of £200 or less". Gifts over £200 carry a 5% Localgiving fee "unless the donor covers it". Card processing is 1.9% + 20p for UK cards, Localgiving takes 5% of the Gift Aid amount, and paid plans start "from £12.50 a month + VAT" ([Localgiving fees](https://localgiving.org/fees)).
+
+### Chuffed: an optional tip, no platform fee
+
+Chuffed says it "doesn't charge campaigners to start or run a campaign", and "Tips to Chuffed are entirely optional. You can change your tip to any amount, or remove it" ([Chuffed](https://docs.chuffed.org/en/articles/6065409)).
 
 ### CAF Donate: no tip, a fee on every gift instead
 

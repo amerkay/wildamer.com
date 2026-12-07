@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow
 } from '~/components/ui/table'
-import { DONATION_PLATFORMS, type DonationPlatform } from '~/data/donation-platforms'
+import { DONATION_PLATFORMS, testedDate, type DonationPlatform } from '~/data/donation-platforms'
 
 function keptBy(platform: DonationPlatform) {
   const asksNothing = platform.extraRate(10) === 0
@@ -17,13 +17,10 @@ function keptBy(platform: DonationPlatform) {
   return `Charity, after a ${+(platform.platformCut * 100).toFixed(2)}% fee`
 }
 
-// Sources without a link are my own test checkouts, shown once as a footnote instead of on every row
-const isTested = (p: DonationPlatform) => p.sources.some((source) => !source.url)
-
 const COLUMNS = [
   {
     label: 'Donors are asked for',
-    value: (p: DonationPlatform) => p.asksDonors + (isTested(p) ? ' *' : '')
+    value: (p: DonationPlatform) => p.asksDonors + (testedDate(p) ? ' *' : '')
   },
   { label: 'Pre-selected?', value: (p: DonationPlatform) => p.preselected },
   { label: 'Can donors pick £0?', value: (p: DonationPlatform) => p.zeroOption },

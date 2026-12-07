@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import HelpTooltip from '~/components/base/HelpTooltip.vue'
-import { DONATION_PLATFORMS, type DonationPlatform } from '~/data/donation-platforms'
+import { DONATION_PLATFORMS, testedDate, type DonationPlatform } from '~/data/donation-platforms'
 import {
   Accordion,
   AccordionContent,
@@ -275,7 +275,12 @@ const getTooltipText = (totalDonations: number) => {
                       <div class="text-foreground" :class="{ 'font-bold': result.isOwnForm }">
                         {{ result.name }}
                       </div>
-                      <div class="text-sm text-muted-foreground">{{ result.summary }}</div>
+                      <div class="text-sm text-muted-foreground">
+                        {{ result.summary }}
+                        <template v-if="testedDate(result)"
+                          >(tested {{ testedDate(result) }})</template
+                        >
+                      </div>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
