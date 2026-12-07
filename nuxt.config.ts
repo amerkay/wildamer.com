@@ -28,6 +28,7 @@ export default defineNuxtConfig({
     }
   ],
   devtools: { enabled: true },
+  devServer: { port: 3100 },
 
   css: ['~/assets/css/tailwind.css'],
 
@@ -52,7 +53,9 @@ export default defineNuxtConfig({
     }
   },
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    // The SSR server never serves HMR but still binds port 24678, clashing with other local Vite apps
+    $server: { server: { ws: false } }
   },
 
   image: {
